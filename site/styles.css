@@ -240,6 +240,8 @@ thead .result-model { background: #f5f7fa; z-index: 2; }
 .resource-list h3 { font-size: 23px; font-weight: 550; }
 .resource-list p { font-size: 16px; color: var(--muted); margin-top: 6px; }
 .status-pill { margin-left: auto; font-size: 14px; color: #566579; border: 1px solid #c2cddd; padding: 7px 15px; border-radius: 50px; white-space: nowrap; }
+.model-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-left: auto; }
+.model-links .status-pill { margin-left: 0; }
 .citation { display: grid; grid-template-columns: 1fr 2fr; gap: 60px; margin-top: 63px; }
 .citation h3 { font-size: 28px; }
 .citation p { font-size: 16px; line-height: 1.8; color: var(--muted); margin: 13px 0 22px; }
@@ -410,6 +412,7 @@ footer > a:last-child { font-size: 15px; white-space: nowrap; }
   .resource-list h3 { font-size: 22px; }
   .resource-no { font-size: 13px; }
   .status-pill { font-size: 12px; padding: 5px 10px; margin-left: 29px; }
+  .model-links { flex-basis: 100%; justify-content: flex-start; margin-left: 29px; }
   .citation { grid-template-columns: 1fr; gap: 23px; margin-top: 42px; }
   .citation p { font-size: 16px; margin-block: 12px 17px; }
   .citation pre { font-size: 13px; padding: 22px 16px; line-height: 1.85; }
