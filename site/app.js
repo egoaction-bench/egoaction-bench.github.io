@@ -2,6 +2,7 @@ import { HANDS, OVERALL_METRICS, activeActions, actionGeometry, clampTime, forma
 import { setupHeroMotion, setupScrollMotion } from "./motion.js";
 import { bindTimelineScrubbing } from "./timeline.js";
 import { frameCountFor, frameAtTime, adjacentFrame, frameSeekTime } from "./frames.js";
+import { createActionReplay } from "./replay.js";
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -288,15 +289,18 @@ async function setupViewer() {
     seekTo(Number(slider.value));
   });
   $("#speed").addEventListener("change", (event) => { video.playbackRate = Number(event.target.value); });
+  const openReplay = createActionReplay(sample, seekTo);
   for (const button of presets) {
     button.disabled = false;
-    button.addEventListener("click", () => {
+    button.addEventListener("click", async () => {
       selected = null;
       picker.value = "";
       seekTo(Number(button.dataset.moment));
-      detail.textContent = Number(button.dataset.moment) === 6.1
-        ? "Left hand · Move the cut pumpkin piece. 5.98–6.26 s · 0.28 s duration."
-        : "Select an action on the timeline to inspect its caption and time interval.";
+      detail.textContent = defaultDetail;
+      if (button.getAttribute("aria-controls") === "action-replay") {
+        detail.textContent = "Left hand · Move the cut pumpkin piece. 5.98–6.26 s · 0.28 s duration.";
+        await openReplay();
+      }
     });
   }
   video.controls = false;

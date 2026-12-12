@@ -105,8 +105,13 @@ test("site is self-contained and contains no manuscript source or reference pape
   assert((await stat(join(root, "assets/pumpkin.mp4"))).size < 10_000_000);
 });
 
-test("homepage uses the official wordmark and omits decorative section slogans", () => {
-  assert.equal([...html.matchAll(/src="assets\/egoactionbench-logo\.webp"/g)].length, 3);
+test("only the header uses the square mark, the hero and footer keep the paper wordmark", async () => {
+  assert.match(html, /<header class="site-header">\s*<a class="brand"[^>]*><img src="assets\/action-mark\.png"/);
+  assert.match(html, /<h1 id="page-title"><img src="assets\/egoactionbench-logo\.webp"/);
+  assert.match(html, /<footer class="wrap"><a class="brand"[^>]*><img src="assets\/egoactionbench-logo\.webp"/);
+  const mark = await readFile(join(root, "assets/action-mark.png"));
+  assert.equal(mark.readUInt32BE(16), mark.readUInt32BE(20));
+  assert.equal(mark[25], 6, "PNG with an alpha channel");
   assert.match(html, /href="assets\/favicon\.png"/);
   assert(!/\beyebrow\b|A CLOSER LOOK AT HUMAN ACTION|A REAL MOMENT, ANNOTATED/.test(html));
   const heroVideo = html.match(/<video id="hero-video"[^>]*>/)?.[0];
@@ -169,12 +174,25 @@ test("benchmark overview and results copy omit model-training stages", () => {
   assert(html.includes('scope="colgroup" colspan="6"'));
 });
 
+test("the third preset opens the quarter-speed replay with exactly the annotated frames", async () => {
+  const action = sample.actions.find(a => a.id === "l_3");
+  const start = Math.round(action.start * sample.sourceFps);
+  const end = Math.round(action.end * sample.sourceFps);
+  assert.match(html, /data-moment="6\.1"[^>]+aria-controls="action-replay"/);
+  assert.match(html, /<dialog id="action-replay"/);
+  assert(html.includes(`<h2 id="replay-title">${action.caption}</h2>`));
+  assert(html.includes(`<span>${end - start} frames</span>`));
+  const files = await readdir(join(root, "assets/frames"));
+  assert.deepEqual(files.sort(), Array.from({ length: end - start }, (_, i) => `${start + i}.jpg`));
+});
+
 test("media allowlist and hashes match the reproducible local assets", async () => {
   const manifest = JSON.parse(await readFile(new URL("../media-manifest.json", import.meta.url)));
   const assets = (await readdir(join(root, "assets"))).sort();
-  assert.deepEqual(assets, ["egoaction-film.mp4", "egoactionbench-logo.webp", "favicon.png", "pumpkin-captioned-poster.webp", "pumpkin-poster.webp", "pumpkin.mp4", "teaser.webp"]);
-  assert.deepEqual(Object.keys(manifest.outputs).sort(), assets);
-  for (const name of assets) {
+  const originals = ["egoaction-film.mp4", "egoactionbench-logo.webp", "favicon.png", "pumpkin-captioned-poster.webp", "pumpkin-poster.webp", "pumpkin.mp4", "teaser.webp"];
+  assert.deepEqual(assets, [...originals, "action-mark.png", "frames"].sort());
+  assert.deepEqual(Object.keys(manifest.outputs).sort(), originals);
+  for (const name of originals) {
     const buffer = await readFile(join(root, "assets", name));
     assert.equal(buffer.length, manifest.outputs[name].bytes, name);
     assert.equal(createHash("sha256").update(buffer).digest("hex"), manifest.outputs[name].sha256, name);

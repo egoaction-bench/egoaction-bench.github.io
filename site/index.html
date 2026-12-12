@@ -10,14 +10,14 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://egoaction-bench.github.io/assets/teaser.webp">
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="stylesheet" href="styles.css?v=20261030-frames-v1">
+  <link rel="stylesheet" href="styles.css?v=20261212-action">
   <title>EgoActionBench — Dense Action Captioning</title>
-  <script type="module" src="app.js?v=20261104-results-v3"></script>
+  <script type="module" src="app.js?v=20261212-action"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="#" aria-label="EgoActionBench home"><img src="assets/egoactionbench-logo.webp" width="2141" height="287" alt="EgoActionBench"></a>
+    <a class="brand" href="#" aria-label="EgoActionBench home"><img src="assets/action-mark.png" width="1254" height="1254" alt="EgoActionBench"></a>
     <nav aria-label="Main navigation">
       <a href="#explore">Explore</a><a href="#benchmark">Benchmark</a><a href="#results">Results</a><a class="nav-resource" href="#resources">Resources <span aria-hidden="true">↗</span></a>
     </nav>
@@ -91,7 +91,7 @@
       <div class="moment-presets" aria-label="Explore three moments in the same clip">
         <button type="button" class="moment" data-moment="2.5"><span class="moment-index">01</span><span><strong>Two hands, different roles</strong><small data-caption-id="l_1">Hold the pumpkin piece.</small><small data-caption-id="r_2">Cut the pumpkin chunks with the cleaver.</small></span><span class="moment-arrow" aria-hidden="true">↗</span></button>
         <button type="button" class="moment active" data-moment="4.5" aria-pressed="true"><span class="moment-index">02</span><span><strong>A coordinated action</strong><small data-caption-id="bh_1">Collaboratively use the cleaver to slice the pumpkin chunk.</small></span><span class="moment-arrow" aria-hidden="true">↗</span></button>
-        <button type="button" class="moment" data-moment="6.1"><span class="moment-index">03</span><span><strong>A 0.28-second action</strong><small data-caption-id="l_3">Move the cut pumpkin piece.</small></span><span class="moment-arrow" aria-hidden="true">↗</span></button>
+        <button type="button" class="moment" data-moment="6.1" aria-haspopup="dialog" aria-controls="action-replay"><span class="moment-index">03</span><span><strong>A 0.28-second action</strong><small data-caption-id="l_3">Move the cut pumpkin piece.</small><small class="moment-replay">Replay at ¼×</small></span><span class="moment-arrow" aria-hidden="true">↻</span></button>
       </div>
       <p class="viewer-footnote">Click or drag a track to seek to any time. The frame buttons step through adjacent frames, numbered from 0. Use the action picker to jump to an action’s start, or 0.25× and 0.5× playback to inspect brief actions. On small screens, swipe the time ruler to scroll the timeline.</p>
     </section>
@@ -193,5 +193,27 @@
     </section>
   </main>
   <footer class="wrap"><a class="brand" href="#" aria-label="EgoActionBench home"><img src="assets/egoactionbench-logo.webp" width="2141" height="287" alt="EgoActionBench"></a><a href="#main">Back to top ↑</a></footer>
+  <dialog id="action-replay" aria-labelledby="replay-title" aria-describedby="replay-meta">
+    <div class="replay-heading">
+      <div>
+        <p id="replay-meta"><b>Left hand</b><span>5.98–6.26 s</span><span>14 frames</span></p>
+        <h2 id="replay-title">Move the cut pumpkin piece.</h2>
+      </div>
+      <button type="button" id="close-replay" autofocus aria-label="Close replay" title="Close (Esc)">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 16 16M4 16 16 4"/></svg>
+      </button>
+    </div>
+    <div id="replay-stage" role="img" aria-label="The left hand moves a cut piece of pumpkin across the board."></div>
+    <div class="replay-controls">
+      <button type="button" class="play-button" id="replay-toggle"></button>
+      <div class="frame-controls" role="group" aria-label="Step through the action">
+        <button type="button" class="frame-button" id="replay-prev" aria-label="Previous replay frame" title="Previous frame (←)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h2v12H4zM15 4v12l-8-6Z"/></svg></button>
+        <output id="replay-frame" aria-live="off"></output>
+        <button type="button" class="frame-button" id="replay-next" aria-label="Next replay frame" title="Next frame (→)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M14 4h2v12h-2zM5 4l8 6-8 6Z"/></svg></button>
+      </div>
+      <div class="replay-readout"><output id="replay-time" aria-live="off"></output><span>0.25×</span></div>
+    </div>
+    <div id="replay-strip" role="group" aria-label="Zoomed action timeline, select a frame"></div>
+  </dialog>
 </body>
 </html>
