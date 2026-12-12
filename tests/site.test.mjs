@@ -125,9 +125,9 @@ test("only the header uses the square mark, the hero and footer keep the paper w
   assert.match(html, /id="hero-motion-toggle"/);
 });
 
-test("hero highlights only action, hand, and moment in the existing violet", async () => {
+test("hero highlights only action, hand, and frame in the existing violet", async () => {
   const statement = html.match(/<p class="hero-statement">(.*?)<\/p>/s)?.[1];
-  assert.equal(statement, 'Every <span class="hero-keyword">action</span>.<br>Every <span class="hero-keyword">hand</span>.<br>Every <span class="hero-keyword">moment</span>.');
+  assert.equal(statement, 'Every <span class="hero-keyword">action</span>.<br>Every <span class="hero-keyword">hand</span>.<br>Every <span class="hero-keyword">frame</span>.');
   const css = await readFile(join(root, "styles.css"), "utf8");
   assert.match(css, /\.hero-statement\s*\{[^}]*color:\s*var\(--ink\)/);
   assert.match(css, /\.hero-keyword\s*\{[^}]*color:\s*var\(--both\)/);
