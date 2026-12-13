@@ -338,7 +338,7 @@ function appendRow(body, row, values, duration = false) {
 }
 
 async function setupResults() {
-  const data = await readData("data/paper.json?v=20261104-results-v3");
+  const data = await readData($(".results-source a[download]").href);
   function renderOverall() {
     const table = $("#overall-table");
     table.querySelectorAll("tbody").forEach((body) => body.remove());
@@ -373,6 +373,8 @@ async function setupResults() {
   $("#duration-metric").addEventListener("change", renderDuration);
   const tabs = $$('[role="tab"]');
   function activateTab(target, focus = false) {
+    $("#results-note").textContent = target.id === "tab-overall"
+      ? data.source.note : "Results reported in the accompanying paper.";
     tabs.forEach((tab) => {
       const active = target === tab;
       tab.setAttribute("aria-selected", String(active));
@@ -393,6 +395,7 @@ async function setupResults() {
   });
   renderOverall();
   renderDuration();
+  activateTab($("#tab-overall"));
 }
 
 $("#copy-bibtex").addEventListener("click", async () => {

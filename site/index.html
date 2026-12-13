@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="styles.css?v=20261212-action">
   <title>EgoActionBench — Dense Action Captioning</title>
-  <script type="module" src="app.js?v=20261212-action"></script>
+  <script type="module" src="app.js?v=20261213-results"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -135,10 +135,10 @@
       </div>
       <div id="results-error" class="error-note" hidden>Results could not be loaded. Please reload the page.</div>
       <div id="panel-overall" role="tabpanel" aria-labelledby="tab-overall">
-        <p class="result-takeaway">20 baseline models and systems, two EgoAction models, and a human reference.</p>
+        <p class="result-takeaway">21 baseline models and systems, two EgoAction models, and a human reference.</p>
         <div class="table-scroll" role="region" tabindex="0" aria-label="Overall performance table, scroll horizontally on small screens">
           <table id="overall-table">
-            <caption class="visually-hidden">Dense action captioning on EgoActionBench. All 23 rows and 10 metrics from the paper.</caption>
+            <caption class="visually-hidden">Dense action captioning on EgoActionBench. 24 rows and 10 metrics.</caption>
             <colgroup><col class="model-column"><col span="10"></colgroup>
             <thead>
               <tr><th class="result-model" scope="col" rowspan="2">Model / system</th><th scope="col" rowspan="2" class="score-cell">EgoAction<br>Score</th><th scope="colgroup" colspan="3" class="metric-group">Temporal</th><th scope="colgroup" colspan="6" class="metric-group">Semantic</th></tr>
@@ -156,8 +156,8 @@
         </div>
         <p class="table-note">Each cell averages the selected per-action metric within its ground-truth duration range.</p>
       </div>
-      <noscript><p>Enable JavaScript to view and switch the results tables. The exact table data are also available in <a href="data/paper.json?v=20261104-results-v3">JSON format</a>.</p></noscript>
-      <div class="results-source"><span>Results reported in the accompanying paper.</span><a href="data/paper.json?v=20261104-results-v3" download="egoactionbench-results.json">Download table data <span aria-hidden="true">↓</span></a></div>
+      <noscript><p>Enable JavaScript to view and switch the results tables. The exact table data are also available in <a href="data/paper.json?v=20261213-results">JSON format</a>.</p></noscript>
+      <div class="results-source"><span id="results-note"></span><a href="data/paper.json?v=20261213-results" download="egoactionbench-results.json">Download table data <span aria-hidden="true">↓</span></a></div>
     </section>
 
     <section id="resources" class="resources-band">

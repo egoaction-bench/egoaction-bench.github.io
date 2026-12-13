@@ -1,4 +1,4 @@
-"""Export only the selected paper content and demo annotations; never copy source trees.
+"""Export the paper tables, subsequent evaluations and demo annotations.
 
 Usage: python3 scripts/sync-paper.py --paper /path/to/EgoAction_Paper \
     --episode /path/to/source_gt_episode.json
@@ -59,6 +59,17 @@ def benchmark_overview(abstract):
     return result
 
 
+def overall_order(row):
+    # Keep the paper order outside the two featured model groups.
+    if row["reference"]:
+        return 0, 0
+    if row["group"] == "Proprietary models":
+        return 1, -row["scores"]["EgoActionScore"] if row["model"].startswith("GPT-") else 0
+    if row["group"] == "Open-source egocentric video understanding models":
+        return 2, row["model"] != "Flora"
+    return 3, 0
+
+
 def make_paper_data(paper):
     arxiv = paper / "arxiv"
     main_table = arxiv / "table/tab_main_results.tex"
@@ -73,6 +84,10 @@ def make_paper_data(paper):
             group = match[1]
         elif "&" in line:
             groups[clean_tex(line.split("&", 1)[0])] = group
+    extra = json.loads((ROOT / "additional-results.json").read_text())
+    for row in extra["overall"]:
+        groups[row["model"]] = row["group"]
+        main_rows.append((row["model"], [round(row["scores"][key], 1) for key in OVERALL_METRICS]))
     overall = []
     for model, values in main_rows:
         ours = model in EGOACTION_MODELS
@@ -83,6 +98,7 @@ def make_paper_data(paper):
             "reference": model == "Human Expert",
             "scores": dict(zip(OVERALL_METRICS, values)),
         })
+    overall.sort(key=overall_order)
     duration_tex = table_rows(arxiv / "table/tab_action_duration.tex", 20)
     duration = []
     backbone = None
@@ -104,10 +120,10 @@ def make_paper_data(paper):
         "schemaVersion": 2,
         "source": {"paperUrl": "https://arxiv.org/abs/2611.03646",
                    "publishedVersion": "https://arxiv.org/html/2611.03646v1",
-                   "note": "Display values transcribed from the published main and action-duration tables.",
+                   "note": extra["note"],
                    "overviewScope": "Benchmark-focused excerpt of the manuscript abstract.",
                    "files": ["arxiv/abstract.tex", "arxiv/table/tab_main_results.tex",
-                             "arxiv/table/tab_action_duration.tex"]},
+                             "arxiv/table/tab_action_duration.tex", "additional-results.json"]},
         "overview": benchmark_overview(abstract), "overall": overall, "duration": duration,
     }
     return result
@@ -179,7 +195,7 @@ def main():
     verb = "Verified" if args.check else "Exported"
     print(f"{verb} {len(paper['overall'])} overall rows, {len(paper['duration'])} duration rows, "
           f"{len(paper['overall']) * len(OVERALL_METRICS)} main-table scores and "
-          f"{sum(len(row['values']) for row in paper['duration'])} duration scores from the published paper tables.")
+          f"{sum(len(row['values']) for row in paper['duration'])} duration scores.")
 
 
 if __name__ == "__main__":

@@ -54,12 +54,14 @@ test("duration results contain all 120 original score cells", () => {
   assert.deepEqual(paper.duration.find(r => r.model === "EgoAction (Qwen3-VL-4B)" && r.metric === "m_tIoU").values, [18.4, 26.1, 30.3, 40.4, 56.1]);
   assert.deepEqual(paper.duration.find(r => r.model === "EgoAction (LLaVA-OV2-8B)" && r.metric === "m_tIoU").values, [20.3, 33.5, 40.3, 48.9, 59.3]);
 });
-test("complete benchmark results retain 23 result rows and all 230 published score cells", () => {
+test("the overall table contains 21 baselines, two EgoAction models and one human reference", () => {
   assert.equal(paper.schemaVersion, 2);
-  assert.equal(paper.overall.length, 23);
+  assert.equal(paper.overall.length, 24);
+  assert.equal(new Set(paper.overall.map(r => r.model)).size, 24);
   assert.equal(paper.overall.filter(r => r.ours).length, 2);
   assert.equal(paper.overall.filter(r => r.reference).length, 1);
-  assert.equal(paper.overall.filter(r => !r.ours && !r.reference).length, 20);
+  assert.equal(paper.overall.filter(r => !r.ours && !r.reference).length, 21);
+  assert(html.includes("21 baseline models and systems, two EgoAction models, and a human reference."));
   assert.equal(new Set(paper.overall.map(r => r.group)).size, 6);
   for (const row of paper.overall) {
     assert.deepEqual(Object.keys(row.scores), OVERALL_METRICS);
@@ -73,6 +75,17 @@ test("complete benchmark results retain 23 result rows and all 230 published sco
   const flora = paper.overall.find(r => r.model === "Flora");
   assert.equal(flora.group, "Open-source egocentric video understanding models");
   assert.deepEqual(Object.values(flora.scores), [37.8, 18.6, 46.9, 32.8, 51.2, 41.4, 37.3, 59.0, 41.3, 42.9]);
+});
+test("GPT rows descend by EgoActionScore and Flora leads the next group", () => {
+  const gpt = paper.overall.filter(row => row.model.startsWith("GPT-"));
+  assert.deepEqual(gpt.map(row => [row.displayName, row.scores.EgoActionScore]), [
+    ["GPT-6.3 Astra", 65.7], ["GPT-6 Astra", 59.6], ["GPT-5.6 Sol", 49.8],
+  ]);
+  assert.deepEqual(Object.values(gpt[0].scores), [65.7, 48.0, 72.3, 60.1, 80.8, 69.2, 66.0, 72.4, 69.1, 71.3]);
+  assert.match(paper.source.note, /GPT-6\.3 Astra.*41,118.*41,132/);
+  assert.deepEqual(paper.overall.slice(0, 6).map(row => row.model), [
+    "Human Expert", "GPT-6.3 Astra", "GPT-6 Astra", "GPT-5.6 Sol", "Gemini 3.1 Pro Preview", "Flora",
+  ]);
 });
 test("HTML has unique IDs, valid local anchors, no fake hrefs, and source abstract", () => {
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);

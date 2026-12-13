@@ -3,12 +3,13 @@
   "source": {
     "paperUrl": "https://arxiv.org/abs/2611.03646",
     "publishedVersion": "https://arxiv.org/html/2611.03646v1",
-    "note": "Display values transcribed from the published main and action-duration tables.",
+    "note": "We evaluated GPT-6.3 Astra on all 1,407 videos using 41,118 revised annotations. The other results come from the paper (41,132 annotations).",
     "overviewScope": "Benchmark-focused excerpt of the manuscript abstract.",
     "files": [
       "arxiv/abstract.tex",
       "arxiv/table/tab_main_results.tex",
-      "arxiv/table/tab_action_duration.tex"
+      "arxiv/table/tab_action_duration.tex",
+      "additional-results.json"
     ]
   },
   "overview": "Learning from human data offers a scalable path toward embodied intelligence, yet it requires models to accurately understand fine-grained human actions from egocentric observations. However, existing benchmarks remain limited in action atomicity, temporal precision, and hand–action association. We introduce EgoActionBench, a benchmark that represents continuous human manipulation as temporally localized atomic actions associated with the left hand, right hand, or both hands. EgoActionBench contains 1,407 episodes with 41,132 human-refined action annotations. To evaluate such dense predictions, we propose an evaluation protocol that retrieves temporally eligible candidates, selects a prediction by content agreement, and scores semantic fidelity and temporal overlap alongside action precision and recall, jointly capturing what happens, when it happens, and which hand performs it. We benchmark 20 baseline models and systems on EgoActionBench. Our experiments reveal substantial limitations of current models in action atomicity, temporal precision, and hand–action association, highlighting the gap between general video understanding and the action understanding required for embodied intelligence.",
@@ -33,22 +34,22 @@
       }
     },
     {
-      "model": "GPT-5.6 Sol",
-      "displayName": "GPT-5.6 Sol",
+      "model": "GPT-6.3 Astra",
+      "displayName": "GPT-6.3 Astra",
       "group": "Proprietary models",
       "ours": false,
       "reference": false,
       "scores": {
-        "EgoActionScore": 49.8,
-        "m_tIoU": 31.0,
-        "F1": 57.6,
-        "Temporal": 44.3,
-        "Hand": 67.1,
-        "Verb": 50.8,
-        "Objects": 60.5,
-        "Tools": 77.4,
-        "Motion": 41.5,
-        "Semantic": 55.2
+        "EgoActionScore": 65.7,
+        "m_tIoU": 48.0,
+        "F1": 72.3,
+        "Temporal": 60.1,
+        "Hand": 80.8,
+        "Verb": 69.2,
+        "Objects": 66.0,
+        "Tools": 72.4,
+        "Motion": 69.1,
+        "Semantic": 71.3
       }
     },
     {
@@ -71,6 +72,25 @@
       }
     },
     {
+      "model": "GPT-5.6 Sol",
+      "displayName": "GPT-5.6 Sol",
+      "group": "Proprietary models",
+      "ours": false,
+      "reference": false,
+      "scores": {
+        "EgoActionScore": 49.8,
+        "m_tIoU": 31.0,
+        "F1": 57.6,
+        "Temporal": 44.3,
+        "Hand": 67.1,
+        "Verb": 50.8,
+        "Objects": 60.5,
+        "Tools": 77.4,
+        "Motion": 41.5,
+        "Semantic": 55.2
+      }
+    },
+    {
       "model": "Gemini 3.1 Pro Preview",
       "displayName": "Gemini 3.1 Pro Preview",
       "group": "Proprietary models",
@@ -87,6 +107,82 @@
         "Tools": 64.5,
         "Motion": 30.7,
         "Semantic": 39.8
+      }
+    },
+    {
+      "model": "Flora",
+      "displayName": "Flora",
+      "group": "Open-source egocentric video understanding models",
+      "ours": false,
+      "reference": false,
+      "scores": {
+        "EgoActionScore": 37.8,
+        "m_tIoU": 18.6,
+        "F1": 46.9,
+        "Temporal": 32.8,
+        "Hand": 51.2,
+        "Verb": 41.4,
+        "Objects": 37.3,
+        "Tools": 59.0,
+        "Motion": 41.3,
+        "Semantic": 42.9
+      }
+    },
+    {
+      "model": "EgoThinker-7B",
+      "displayName": "EgoThinker-7B",
+      "group": "Open-source egocentric video understanding models",
+      "ours": false,
+      "reference": false,
+      "scores": {
+        "EgoActionScore": 20.8,
+        "m_tIoU": 13.7,
+        "F1": 24.1,
+        "Temporal": 18.9,
+        "Hand": 33.7,
+        "Verb": 19.0,
+        "Objects": 19.1,
+        "Tools": 13.1,
+        "Motion": 19.5,
+        "Semantic": 22.8
+      }
+    },
+    {
+      "model": "EgoGPT-7B",
+      "displayName": "EgoGPT-7B",
+      "group": "Open-source egocentric video understanding models",
+      "ours": false,
+      "reference": false,
+      "scores": {
+        "EgoActionScore": 15.4,
+        "m_tIoU": 4.5,
+        "F1": 16.0,
+        "Temporal": 10.3,
+        "Hand": 24.1,
+        "Verb": 18.9,
+        "Objects": 18.4,
+        "Tools": 22.5,
+        "Motion": 20.3,
+        "Semantic": 20.4
+      }
+    },
+    {
+      "model": "RynnBrain-4B",
+      "displayName": "RynnBrain-4B",
+      "group": "Open-source egocentric video understanding models",
+      "ours": false,
+      "reference": false,
+      "scores": {
+        "EgoActionScore": 13.9,
+        "m_tIoU": 10.4,
+        "F1": 13.3,
+        "Temporal": 11.8,
+        "Hand": 21.2,
+        "Verb": 12.9,
+        "Objects": 15.4,
+        "Tools": 15.7,
+        "Motion": 14.4,
+        "Semantic": 15.9
       }
     },
     {
@@ -334,82 +430,6 @@
         "Tools": 40.8,
         "Motion": 24.6,
         "Semantic": 28.5
-      }
-    },
-    {
-      "model": "EgoThinker-7B",
-      "displayName": "EgoThinker-7B",
-      "group": "Open-source egocentric video understanding models",
-      "ours": false,
-      "reference": false,
-      "scores": {
-        "EgoActionScore": 20.8,
-        "m_tIoU": 13.7,
-        "F1": 24.1,
-        "Temporal": 18.9,
-        "Hand": 33.7,
-        "Verb": 19.0,
-        "Objects": 19.1,
-        "Tools": 13.1,
-        "Motion": 19.5,
-        "Semantic": 22.8
-      }
-    },
-    {
-      "model": "EgoGPT-7B",
-      "displayName": "EgoGPT-7B",
-      "group": "Open-source egocentric video understanding models",
-      "ours": false,
-      "reference": false,
-      "scores": {
-        "EgoActionScore": 15.4,
-        "m_tIoU": 4.5,
-        "F1": 16.0,
-        "Temporal": 10.3,
-        "Hand": 24.1,
-        "Verb": 18.9,
-        "Objects": 18.4,
-        "Tools": 22.5,
-        "Motion": 20.3,
-        "Semantic": 20.4
-      }
-    },
-    {
-      "model": "RynnBrain-4B",
-      "displayName": "RynnBrain-4B",
-      "group": "Open-source egocentric video understanding models",
-      "ours": false,
-      "reference": false,
-      "scores": {
-        "EgoActionScore": 13.9,
-        "m_tIoU": 10.4,
-        "F1": 13.3,
-        "Temporal": 11.8,
-        "Hand": 21.2,
-        "Verb": 12.9,
-        "Objects": 15.4,
-        "Tools": 15.7,
-        "Motion": 14.4,
-        "Semantic": 15.9
-      }
-    },
-    {
-      "model": "Flora",
-      "displayName": "Flora",
-      "group": "Open-source egocentric video understanding models",
-      "ours": false,
-      "reference": false,
-      "scores": {
-        "EgoActionScore": 37.8,
-        "m_tIoU": 18.6,
-        "F1": 46.9,
-        "Temporal": 32.8,
-        "Hand": 51.2,
-        "Verb": 41.4,
-        "Objects": 37.3,
-        "Tools": 59.0,
-        "Motion": 41.3,
-        "Semantic": 42.9
       }
     },
     {

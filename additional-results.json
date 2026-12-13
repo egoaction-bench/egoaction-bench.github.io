@@ -1,0 +1,21 @@
+{
+  "note": "We evaluated GPT-6.3 Astra on all 1,407 videos using 41,118 revised annotations. The other results come from the paper (41,132 annotations).",
+  "overall": [
+    {
+      "model": "GPT-6.3 Astra",
+      "group": "Proprietary models",
+      "scores": {
+        "EgoActionScore": 65.709479,
+        "m_tIoU": 47.999879,
+        "F1": 72.2965,
+        "Temporal": 60.148189,
+        "Hand": 80.838076,
+        "Verb": 69.174084,
+        "Objects": 66.008543,
+        "Tools": 72.368948,
+        "Motion": 69.10842,
+        "Semantic": 71.270769
+      }
+    }
+  ]
+}
