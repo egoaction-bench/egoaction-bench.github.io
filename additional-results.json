@@ -16,6 +16,22 @@
         "Motion": 69.10842,
         "Semantic": 71.270769
       }
+    },
+    {
+      "model": "Qwen4-Max",
+      "group": "Proprietary models",
+      "scores": {
+        "EgoActionScore": 45.109907,
+        "m_tIoU": 24.55532,
+        "F1": 49.152098,
+        "Temporal": 36.853709,
+        "Hand": 64.618902,
+        "Verb": 48.132205,
+        "Objects": 53.998223,
+        "Tools": 72.94918,
+        "Motion": 46.475996,
+        "Semantic": 53.366105
+      }
     }
   ]
 }

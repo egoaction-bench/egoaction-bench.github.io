@@ -64,7 +64,7 @@ def overall_order(row):
     if row["reference"]:
         return 0, 0
     if row["group"] == "Proprietary models":
-        return 1, -row["scores"]["EgoActionScore"] if row["model"].startswith("GPT-") else 0
+        return 1, -row["scores"]["EgoActionScore"]
     if row["group"] == "Open-source egocentric video understanding models":
         return 2, row["model"] != "Flora"
     return 3, 0
