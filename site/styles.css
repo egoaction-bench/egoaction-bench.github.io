@@ -79,6 +79,9 @@ h3 { font-size: 25px; letter-spacing: -.6px; font-weight: 600; line-height: 1.35
 .hero-media-error { font-size: 14px; color: #8d233f; margin: 12px 20px; }
 .hero-credits { margin-top: 44px; padding-block: 29px 34px; border-top: 1px solid var(--line); }
 .authors { font-size: 17px; font-weight: 500; }
+.authors a { white-space: nowrap; text-underline-offset: 0.18em; }
+.authors a:hover, .authors a:focus-visible { text-decoration: underline; }
+.authors a:focus-visible { outline-width: 2px; outline-offset: 0; }
 .authors > span { margin: 0 12px; color: #abb4c2; }
 .authors sup, .affiliations sup { font-size: 11px; margin-left: 2px; }
 .affiliations { font-size: 14px; color: var(--muted); margin-top: 7px; }

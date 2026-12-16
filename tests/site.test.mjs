@@ -97,6 +97,21 @@ test("HTML has unique IDs, valid local anchors, no fake hrefs, and source abstra
   assert(!html.includes('href="javascript:'));
   assert(html.includes("Learning from human data offers a scalable path"));
 });
+test("author names link to their homepages in paper order with the correct affiliations", () => {
+  const byline = html.match(/<p class="authors">(.*?)<\/p>/s)[1];
+  const links = [...byline.matchAll(/<a ([^>]+)>([^<]+)<\/a><sup>(\d+)<\/sup>/g)];
+  assert.deepEqual(links.map(([, attrs, name, affiliation]) => {
+    assert.match(attrs, /target="_blank"/);
+    assert.match(attrs, /rel="[^"]*\bnoopener\b[^"]*"/);
+    return [name, attrs.match(/href="([^"]+)"/)[1], affiliation];
+  }), [
+    ["Yujiao Shen", "https://yujiaoshen.github.io/", "1"],
+    ["Jiahe Song", "https://jiahe-song.webflow.io/", "2"],
+    ["Haitian Li", "https://lihaitian.com/", "1"],
+    ["Jingkang Yang", "https://jingkangyang.com/", "1"],
+    ["Ziwei Liu", "https://liuziwei7.github.io/", "1"],
+  ]);
+});
 test("site is self-contained and contains no manuscript source or reference papers", async () => {
   const files = [];
   async function walk(dir) {
