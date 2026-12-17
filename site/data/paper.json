@@ -72,6 +72,25 @@
       }
     },
     {
+      "model": "Gemini 4 Carbon",
+      "displayName": "Gemini 4 Carbon",
+      "group": "Proprietary models",
+      "ours": false,
+      "reference": false,
+      "scores": {
+        "EgoActionScore": 57.0,
+        "m_tIoU": 37.6,
+        "F1": 65.8,
+        "Temporal": 51.7,
+        "Hand": 72.4,
+        "Verb": 58.2,
+        "Objects": 62.0,
+        "Tools": 79.0,
+        "Motion": 56.9,
+        "Semantic": 62.4
+      }
+    },
+    {
       "model": "GPT-5.6 Sol",
       "displayName": "GPT-5.6 Sol",
       "group": "Proprietary models",

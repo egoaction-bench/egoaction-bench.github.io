@@ -18,6 +18,22 @@
       }
     },
     {
+      "model": "Gemini 4 Carbon",
+      "group": "Proprietary models",
+      "scores": {
+        "EgoActionScore": 57.03934,
+        "m_tIoU": 37.616511,
+        "F1": 65.796396,
+        "Temporal": 51.706453,
+        "Hand": 72.374692,
+        "Verb": 58.159408,
+        "Objects": 61.964964,
+        "Tools": 79.022989,
+        "Motion": 56.926869,
+        "Semantic": 62.372227
+      }
+    },
+    {
       "model": "Qwen4-Max",
       "group": "Proprietary models",
       "scores": {
